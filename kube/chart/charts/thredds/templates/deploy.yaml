@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thredds
+  labels:
+    app: thredds
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: thredds
+  template:
+    metadata:
+      labels:
+        app: thredds
+    spec:
+      containers:
+        - name: thredds
+          image: unidata/thredds-docker:5.4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080

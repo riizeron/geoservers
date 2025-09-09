@@ -1,0 +1,27 @@
+subcharts:
+  ingress-nginx: true
+
+  geoserver: true
+  erddap: true
+  hyrax: false
+  thredds: false
+
+global:
+  gateway_namespace: gateway
+
+  secrets:
+    namespace: csi-s3
+    s3: csi-s3-secret
+
+csi-s3:
+  secret:
+    name: s3-sa
+  
+ingress-nginx:
+  namespaceOverride: gateway
+
+geoserver:
+  namespace: geoserver
+
+erddap:
+  namespace: erddap

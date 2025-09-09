@@ -1,0 +1,18 @@
+dependencies:
+- name: ingress-nginx
+  repository: https://kubernetes.github.io/ingress-nginx
+  version: 4.11.2
+- name: geoserver
+  repository: ""
+  version: 2.25.0
+- name: erddap
+  repository: ""
+  version: 2.23.0
+- name: thredds
+  repository: ""
+  version: 5.4.0
+- name: hyrax
+  repository: ""
+  version: 1.17.0
+digest: sha256:7b160b7d4bbe651c5fe94bfcbf6699972ff6dd48db4c8768bc651b0fce57cca1
+generated: "2024-09-18T23:05:33.309829+03:00"

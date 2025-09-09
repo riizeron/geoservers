@@ -1,0 +1,9 @@
+
+namespace: 
+
+image: docker.osgeo.org/geoserver:2.25.x
+port: 8080
+
+secrets:
+  namespace:
+  s3:

@@ -1,0 +1,9 @@
+
+namespace: 
+
+image: axiom/docker-erddap:2.24-jdk21-openjdk
+port: 8080
+
+secrets:
+  namespace:
+  s3:

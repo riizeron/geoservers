@@ -1,0 +1,17 @@
+name: bitwarden-sdk-server
+home: ""
+sources: []
+version: v0.1.4
+description: A Helm chart for Kubernetes
+keywords: []
+maintainers: []
+icon: ""
+apiversion: v2
+condition: ""
+tags: ""
+appversion: v0.1.4
+deprecated: false
+annotations: {}
+kubeversion: ""
+dependencies: []
+type: application

@@ -1,0 +1,4 @@
+.DS_Store
+docs
+.terraform
+.terraform.lock.hcl

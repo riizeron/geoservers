@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hyrax
+  labels:
+    app: hyrax
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hyrax
+  template:
+    metadata:
+      labels:
+        app: hyrax
+    spec:
+      containers:
+        - name: hyrax
+          image: opendap/hyrax:1.17.0-31
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080

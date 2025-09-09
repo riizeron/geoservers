@@ -1,0 +1,3 @@
+apiVersion: aa
+name: thredds 
+version: 5.4

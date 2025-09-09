@@ -1,0 +1,33 @@
+apiVersion: v1
+name: Test
+version: '1'
+
+dependencies:
+  - name: ingress-nginx
+    version: 4.11.2  # 1.11.2
+    repository: https://kubernetes.github.io/ingress-nginx
+    condition: subcharts.ingress-nginx
+
+  - name: geoserver
+    version: 2.25.0
+    condition: subcharts.geoserver 
+
+  - name: erddap
+    version: 2.23.0
+    condition: subcharts.erddap
+  
+  - name: thredds
+    version: 5.4.0
+    condition: subcharts.thredds
+  
+  - name: hyrax
+    version: 1.17.0
+    condition: subcharts.hyrax
+
+  # - name: external-secrets
+  #   version: 0.9.20
+  #   repository: oci://cr.yandex/yc-marketplace/yandex-cloud/external-secrets
+  #   condition: subcharts.external-secrets
+
+# oci://cr.yandex/yc-marketplace/yandex-cloud/csi-s3/csi-s3 \
+#   --version 0.35.5

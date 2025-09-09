@@ -1,0 +1,31 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ .Chart.Name }}
+  namespace: {{ .Values.namespace | default .Release.Namespace }}
+spec:
+  storageClassName: csi-s3
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  claimRef:
+    namespace: {{ .Values.namespace | default .Release.Namespace }}
+    name: {{ .Chart.Name }}
+  csi:
+    driver: ru.yandex.s3.csi
+    volumeHandle: {{ .Chart.Name }}-data
+    controllerPublishSecretRef:
+      name: {{ .Values.global.secrets.s3 }}
+      namespace: {{ .Values.global.secrets.namespace }}
+    nodePublishSecretRef:
+      name: {{ .Values.global.secrets.s3 }}
+      namespace: {{ .Values.global.secrets.namespace }}
+    nodeStageSecretRef:
+      name: {{ .Values.global.secrets.s3 }}
+      namespace: {{ .Values.global.secrets.namespace }}
+    volumeAttributes:
+      capacity: 1Gi
+      mounter: geesefs
+      options: "--memory-limit=1000 --dir-mode=0777 --file-mode=0666 --uid=1001"
